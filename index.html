@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invitación de Boda — Elegante</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --card:#fcfbf8;
+      --accent:#b99257; /* dorado */
+      --muted:#6b6b6b;
+      --max-width:800px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Open Sans',system-ui,Arial;
+      background:linear-gradient(180deg, #070707 0%, #111 100%);
+      color:#111;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .invitation-wrap{
+      width:100%;
+      max-width:var(--max-width);
+      background:var(--card);
+      border-radius:18px;
+      padding:48px 56px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.45);
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* elegant corner flourish */
+    .invitation-wrap::before{
+      content:"";
+      position:absolute;
+      top:-60px;
+      right:-120px;
+      width:320px;
+      height:320px;
+      background:radial-gradient(circle at 20% 20%, rgba(185,146,87,0.18), transparent 25%);
+      transform:rotate(15deg);
+      pointer-events:none;
+    }
+
+    header{
+      text-align:center;
+      margin-bottom:20px;
+    }
+    .subtitle{
+      font-family:'Playfair Display', serif;
+      color:var(--muted);
+      font-size:14px;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      margin-bottom:14px;
+    }
+    h1{
+      font-family:'Playfair Display', serif;
+      margin:0;
+      font-size:34px;
+      letter-spacing:1px;
+      color:#111;
+    }
+    .names{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+      margin:22px 0 12px;
+    }
+    .name{
+      font-family:'Playfair Display', serif;
+      font-size:28px;
+      color:#111;
+      font-weight:700;
+    }
+    .amp{
+      color:var(--accent);
+      font-size:26px;
+      font-weight:700;
+    }
+
+    .details{
+      text-align:center;
+      color:#333;
+      max-width:680px;
+      margin:0 auto 28px;
+      line-height:1.6;
+    }
+    .info{
+      display:flex;
+      justify-content:center;
+      gap:24px;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+    .info-item{
+      min-width:160px;
+      text-align:center;
+    }
+    .label{
+      display:block;
+      font-size:12px;
+      text-transform:uppercase;
+      color:var(--muted);
+      letter-spacing:1.5px;
+      margin-bottom:6px;
+    }
+    .value{
+      font-weight:600;
+      font-size:15px;
+      color:#111;
+    }
+
+    footer{
+      margin-top:26px;
+      text-align:center;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* RSVP button (non-essential) */
+    .rsvp{
+      display:inline-block;
+      margin-top:18px;
+      padding:10px 20px;
+      border-radius:30px;
+      background:linear-gradient(90deg, rgba(185,146,87,0.95), rgba(162,126,64,0.95));
+      color:white;
+      text-decoration:none;
+      font-weight:600;
+      box-shadow:0 6px 18px rgba(166,124,67,0.25);
+    }
+
+    /* small print for printing */
+    @media print{
+      body{background:white}
+      .invitation-wrap{box-shadow:none; border-radius:6px;}
+    }
+
+    /* responsive */
+    @media (max-width:520px){
+      .invitation-wrap{padding:28px 20px}
+      h1{font-size:22px}
+      .name{font-size:20px}
+      .names{gap:10px}
+    }
+  </style>
+</head>
+<body>
+  <article class="invitation-wrap" role="article" aria-label="Invitación de boda elegante">
+    <header>
+      <div class="subtitle">Nos complace invitarte</div>
+      <h1>El inicio de nuestra nueva historia</h1>
+    </header>
+
+    <section class="names" aria-hidden="false">
+      <div class="name" id="name1">[Nombre de la Novia]</div>
+      <div class="amp">&amp;</div>
+      <div class="name" id="name2">[Nombre del Novio]</div>
+    </section>
+
+    <p class="details" id="mainText">
+      Con la bendición de nuestras familias, tenemos el honor de invitarte a compartir nuestra celebración de matrimonio. Esperamos contar con tu presencia en este día tan especial.
+    </p>
+
+    <div class="info" role="list">
+      <div class="info-item" role="listitem">
+        <span class="label">Fecha</span>
+        <span class="value" id="date">[Día, mes y año]</span>
+      </div>
+      <div class="info-item" role="listitem">
+        <span class="label">Hora</span>
+        <span class="value" id="time">[Hora]</span>
+      </div>
+      <div class="info-item" role="listitem">
+        <span class="label">Lugar</span>
+        <span class="value" id="place">[Nombre o dirección del lugar]</span>
+      </div>
+    </div>
+
+    <footer>
+      <div>Recepción al terminar la ceremonia.</div>
+      <a class="rsvp" href="mailto:confirmar@example.com" id="rsvp">Confirmar asistencia</a>
+      <div style="margin-top:10px;color:var(--muted)">Se agradece puntualidad • Traje formal</div>
+    </footer>
+  </article>
+
+  <!-- Pequeño script para facilitar edición en el navegador: selecciona el texto y escribe para reemplazar -->
+  <script>
+    // Si quieres editar directamente en el navegador: haz doble clic en cualquier campo y escribe.
+    // Lo habilitamos como `contenteditable` al hacer doble clic para evitar cambios accidentales.
+    document.querySelectorAll('#name1, #name2, #date, #time, #place, #mainText').forEach(el=>{
+      el.addEventListener('dblclick', ()=>{
+        el.contentEditable = true;
+        el.focus();
+      });
+      el.addEventListener('blur', ()=>{ el.contentEditable = false; });
+    });
+
+    // Si quieres cambiar colores rápidamente desde la consola:
+    // document.documentElement.style.setProperty('--accent','#c19a6b')
+  </script>
+</body>
+</html>
